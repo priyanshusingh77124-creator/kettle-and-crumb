@@ -38,4 +38,5 @@ Pune's old Irani cafés (cutting chai, bun maska, bentwood chairs, checkered til
 - After every UI change: Playwright screenshots at 375, 768 and 1440 px, reviewed and fixed before calling a step done.
 - Photos: free-licence (Unsplash), resized, stored in `public/images/`, credited in the README.
 - Contact details are placeholders, and the site states it's a demo (footer notice).
+- Git: after each step's commit, push to GitHub (`git push`; origin is https://github.com/priyanshu-singh-sengar/kettle-and-crumb, branch `main`). Never commit `.env*` files or secrets.
 - Finish with `README.md` and `CASE_STUDY.md`. The case study is for non-technical clients and says clearly that this is a demo.
