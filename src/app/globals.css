@@ -33,3 +33,55 @@ body {
   outline: 3px solid var(--color-enamel);
   outline-offset: 3px;
 }
+
+/* Sections land below the sticky navbar when jumped to */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Checkered Irani-café floor tile, used as the menu board's border */
+.tile-checks {
+  background-color: var(--color-steam);
+  background-image: repeating-conic-gradient(
+    var(--color-gulab) 0 25%,
+    transparent 0 50%
+  );
+  background-size: 18px 18px;
+}
+
+/* Hero steam curls: the only animation on the page */
+@keyframes steam-rise {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-18px);
+    opacity: 0;
+  }
+}
+
+.steam-curl {
+  animation: steam-rise 3.6s ease-in-out infinite;
+}
+.steam-curl:nth-child(2) {
+  animation-delay: 1.2s;
+}
+.steam-curl:nth-child(3) {
+  animation-delay: 2.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam-curl {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* Enamel focus ring would vanish on Enamel surfaces: use Haldi there */
+.bg-enamel :focus-visible {
+  outline-color: var(--color-haldi);
+}
