@@ -2,12 +2,22 @@
 
 A one-page website for **Kettle & Crumb**, a fictional Irani-style café in Koregaon Park, Pune. It's a portfolio demo: the café, its contact details and its menu are made up.
 
+**Live:** https://kettle-and-crumb-fawn.vercel.app — **Case study for clients:** [CASE_STUDY.md](CASE_STUDY.md)
+
 ## Stack
 
 - Next.js 16 (App Router, TypeScript, Turbopack), deployed on Vercel
 - Tailwind CSS v4, design tokens in `src/app/globals.css`
 - `next/font` (Young Serif + Figtree) and `next/image` (AVIF/WebP, blur placeholders)
 - No database or CMS: all copy, prices, hours and photos live in `src/data/cafe.ts`
+
+## Deploy
+
+Linked to the Vercel project `kettle-and-crumb`. Vercel isn't connected to the GitHub repo, so pushes don't deploy automatically; deploy with:
+
+```bash
+npx vercel deploy --prod
+```
 
 ## Run it
 
@@ -20,11 +30,11 @@ npm run dev
 
 A thin bar above the navbar points visitors to the designer's portfolio. It stays hidden until `hireStrip.href` in `src/data/cafe.ts` is set to the portfolio URL.
 
-## Lighthouse (production build, 2026-12-07)
+## Lighthouse (2026-12-07)
 
 | | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
-| Mobile | 94 | 100 | 100 | 100 |
+| Mobile (live site) | 98 | 100 | 100 | 100 |
 | Desktop | 100 | 100 | 100 | 100 |
 
 ## Photo credits
