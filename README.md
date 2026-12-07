@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kettle & Crumb
 
-## Getting Started
+A one-page website for **Kettle & Crumb**, a fictional Irani-style café in Koregaon Park, Pune. It's a portfolio demo: the café, its contact details and its menu are made up.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router, TypeScript, Turbopack), deployed on Vercel
+- Tailwind CSS v4, design tokens in `src/app/globals.css`
+- `next/font` (Young Serif + Figtree) and `next/image` (AVIF/WebP, blur placeholders)
+- No database or CMS: all copy, prices, hours and photos live in `src/data/cafe.ts`
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Lighthouse (production build, 2026-12-07)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| Mobile | 94 | 100 | 100 | 100 |
+| Desktop | 100 | 100 | 100 | 100 |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Photo credits
 
-## Learn More
+All photos are from [Pexels](https://www.pexels.com/license/) (free to use), cropped and resized.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Chai being poured from a kettle: [Swastik Arora](https://www.pexels.com/photo/traditional-chai-making-10389156/)
+- Fresh buns: [Anthony Rahayel](https://www.pexels.com/photo/fresh-buns-in-bakery-16107642/)
+- Café interior with checkered floor: [THONG NGUYEN](https://www.pexels.com/photo/cozy-vintage-cafe-interior-with-natural-light-37546804/)
+- Masala chai on marble: [Abhinav Singh](https://www.pexels.com/photo/masala-chai-with-ginger-on-marble-surface-29650995/)
+- Chair and lamp: [mingche lee](https://www.pexels.com/photo/vintage-chair-and-a-lamp-on-the-desk-17175332/)

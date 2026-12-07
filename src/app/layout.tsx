@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Figtree, Young_Serif } from "next/font/google";
 import { cafe } from "@/data/cafe";
 import "./globals.css";
@@ -19,6 +19,16 @@ const figtree = Figtree({
 export const metadata: Metadata = {
   title: `${cafe.name} | ${cafe.tagline}`,
   description: cafe.description,
+  openGraph: {
+    title: cafe.name,
+    description: cafe.description,
+    type: "website",
+    locale: "en_IN",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#EEF3EF",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

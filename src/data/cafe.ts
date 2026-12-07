@@ -1,9 +1,15 @@
 /**
  * ALL editable café content lives in this file.
- * Change names, prices, hours or contact details here; components read from it.
+ * Change names, prices, hours, photos or contact details here; components read from it.
  * Kettle & Crumb is a fictional café made for a portfolio demo.
  * Phone and WhatsApp numbers are placeholders.
  */
+import type { StaticImageData } from "next/image";
+import buns from "../../public/images/buns.jpg";
+import cafeInterior from "../../public/images/cafe-interior.jpg";
+import chaiMarble from "../../public/images/chai-marble.jpg";
+import chaiPour from "../../public/images/chai-pour.jpg";
+import chairLamp from "../../public/images/chair-lamp.jpg";
 
 export type MenuItem = {
   name: string;
@@ -20,17 +26,22 @@ export type MenuCategory = {
 };
 
 export type OpeningHours = {
-  days: string;
+  /** Shown on the page, e.g. "Monday to Friday" */
+  label: string;
+  /** Days these hours apply to: 0 = Sunday, 1 = Monday … 6 = Saturday */
+  days: number[];
+  /** 24-hour "HH:MM", café's local time (India) */
   open: string;
   close: string;
 };
 
-export type GalleryImage = {
-  src: string;
+export type Photo = {
+  src: StaticImageData;
   alt: string;
-  width: number;
-  height: number;
+  caption?: string;
 };
+
+export type PhotoCredit = { photographer: string; url: string };
 
 export type NavLink = { label: string; href: string };
 
@@ -38,16 +49,28 @@ export type Cafe = {
   name: string;
   tagline: string;
   description: string;
+  skipLink: string;
   nav: NavLink[];
-  hero: { headline: string; intro: string; menuCta: string; orderCta: string };
-  about: { heading: string; paragraphs: string[]; facts: { value: string; label: string }[] };
-  menuSection: { heading: string; intro: string; note: string; vegLabel: string; nonVegLabel: string };
+  hero: { headline: string; intro: string; menuCta: string; orderCta: string; photo: Photo };
+  openStatus: { openUntil: string; closedOpensAt: string; closedOpensDay: string; tomorrow: string };
+  about: { heading: string; paragraphs: string[]; photo: Photo };
+  menuSection: {
+    heading: string;
+    intro: string;
+    note: string;
+    vegLabel: string;
+    nonVegLabel: string;
+    tabsLabel: string;
+  };
   menu: MenuCategory[];
+  gallery: { heading: string; intro: string; photos: Photo[] };
   hours: OpeningHours[];
+  timeZone: string;
   location: {
     line1: string;
     line2: string;
     city: string;
+    region: string;
     pincode: string;
     landmark: string;
     mapUrl: string;
@@ -60,10 +83,10 @@ export type Cafe = {
     instagram: string;
   };
   visit: { heading: string; hoursHeading: string; findHeading: string; directionsLabel: string };
-  gallery: GalleryImage[];
-  galleryHeading: string;
   orderButton: { short: string; long: string };
-  footer: { note: string; credits: string; instagramLabel: string; demoLabel: string };
+  footer: { note: string; creditsIntro: string; instagramLabel: string; demoLabel: string };
+  photoCredits: PhotoCredit[];
+  newTab: string;
   demoNotice: string;
 };
 
@@ -71,20 +94,34 @@ export const cafe: Cafe = {
   name: "Kettle & Crumb",
   tagline: "Chai, coffee and fresh bakes in Koregaon Park",
   description:
-    "A small Pune café inspired by the city's old Irani cafés: cutting chai, bun maska, filter coffee and bakes from our own oven.",
+    "A small Pune café inspired by the city’s old Irani cafés: cutting chai, bun maska, filter coffee and bakes from our own oven.",
+  skipLink: "Skip to content",
 
   nav: [
     { label: "Menu", href: "#menu" },
     { label: "Our story", href: "#about" },
+    { label: "Inside", href: "#gallery" },
     { label: "Visit", href: "#visit" },
   ],
 
   hero: {
-    headline: "The kettle's on, the bun maska's warm.",
+    headline: "The kettle’s on, the bun maska’s warm.",
     intro:
       "Irani-café favourites and slow-brewed coffee, baked and poured fresh from 7 every morning.",
     menuCta: "See the menu",
     orderCta: "Order on WhatsApp",
+    photo: {
+      src: chaiPour,
+      alt: "Chai being poured from a pan through a brass strainer into a steaming kettle",
+    },
+  },
+
+  // {time} and {day} are filled in automatically
+  openStatus: {
+    openUntil: "Open now, until {time}",
+    closedOpensAt: "Closed now, opens at {time}",
+    closedOpensDay: "Closed now, opens {day} at {time}",
+    tomorrow: "tomorrow",
   },
 
   about: {
@@ -93,19 +130,20 @@ export const cafe: Cafe = {
       "Pune grew up on Irani cafés: marble-top tables, bentwood chairs and a cup of chai that cost less than the bus fare. We loved them enough to open our own, with the same unhurried welcome.",
       "Our buns are baked at 6am, our chai is boiled the long way with fresh ginger and cardamom, and our coffee beans come from estates in Chikmagalur. Stay as long as you like.",
     ],
-    facts: [
-      { value: "6 am", label: "Buns out of the oven" },
-      { value: "12 min", label: "Every pot of chai, boiled slow" },
-      { value: "₹30", label: "Cutting chai, the way it should be" },
-    ],
+    photo: {
+      src: buns,
+      alt: "A tray of golden, freshly baked milk buns",
+      caption: "Out of the oven at 6, every morning.",
+    },
   },
 
   menuSection: {
     heading: "On the board today",
     intro: "Everything is made in our kitchen. Ask us what came out of the oven last.",
-    note: "Prices include GST. Tell us about allergies and we'll help you choose.",
+    note: "Prices include GST. Tell us about allergies and we’ll help you choose.",
     vegLabel: "Vegetarian",
     nonVegLabel: "Non-vegetarian",
+    tabsLabel: "Menu sections",
   },
 
   menu: [
@@ -144,15 +182,39 @@ export const cafe: Cafe = {
     },
   ],
 
+  gallery: {
+    heading: "Inside the café",
+    intro: "Checkered floors, marble tables and a corner for every kind of afternoon.",
+    photos: [
+      {
+        src: cafeInterior,
+        alt: "Café dining room with a checkered floor, wooden tables and tall windows",
+        caption: "The front room, where the morning light comes in.",
+      },
+      {
+        src: chaiMarble,
+        alt: "A glass of milky masala chai on a marble table beside fresh ginger",
+        caption: "Cutting chai, with the ginger that goes into it.",
+      },
+      {
+        src: chairLamp,
+        alt: "A wooden chair beside a marble-top table with a small table lamp",
+        caption: "The quiet corner by the lamp.",
+      },
+    ],
+  },
+
   hours: [
-    { days: "Monday to Friday", open: "7:30 am", close: "10:00 pm" },
-    { days: "Saturday and Sunday", open: "7:00 am", close: "11:00 pm" },
+    { label: "Monday to Friday", days: [1, 2, 3, 4, 5], open: "07:30", close: "22:00" },
+    { label: "Saturday and Sunday", days: [0, 6], open: "07:00", close: "23:00" },
   ],
+  timeZone: "Asia/Kolkata",
 
   location: {
     line1: "Shop 4, Lane 6",
     line2: "Koregaon Park",
     city: "Pune",
+    region: "Maharashtra",
     pincode: "411001",
     landmark: "Near the Lane 6 bus stop",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Koregaon+Park+Pune",
@@ -161,7 +223,7 @@ export const cafe: Cafe = {
   contact: {
     phone: "+91 98765 43210",
     whatsapp: "+91 98765 43210",
-    whatsappMessage: "Hi Kettle & Crumb! I'd like to place an order:",
+    whatsappMessage: "Hi Kettle & Crumb! I’d like to place an order:",
     email: "hello@kettleandcrumb.example",
     instagram: "https://instagram.com/",
   },
@@ -173,17 +235,24 @@ export const cafe: Cafe = {
     directionsLabel: "Get directions",
   },
 
-  gallery: [],
-  galleryHeading: "Inside the café",
-
   orderButton: { short: "Order", long: "Order on WhatsApp" },
 
   footer: {
     note: "Chai, coffee and fresh bakes, every day of the week.",
-    credits: "Photos from Unsplash.",
+    creditsIntro: "Photos from Pexels by",
     instagramLabel: "Instagram",
     demoLabel: "Demo site.",
   },
+
+  photoCredits: [
+    { photographer: "Swastik Arora", url: "https://www.pexels.com/photo/traditional-chai-making-10389156/" },
+    { photographer: "Anthony Rahayel", url: "https://www.pexels.com/photo/fresh-buns-in-bakery-16107642/" },
+    { photographer: "THONG NGUYEN", url: "https://www.pexels.com/photo/cozy-vintage-cafe-interior-with-natural-light-37546804/" },
+    { photographer: "Abhinav Singh", url: "https://www.pexels.com/photo/masala-chai-with-ginger-on-marble-surface-29650995/" },
+    { photographer: "mingche lee", url: "https://www.pexels.com/photo/vintage-chair-and-a-lamp-on-the-desk-17175332/" },
+  ],
+
+  newTab: "(opens in a new tab)",
 
   demoNotice:
     "Kettle & Crumb is a fictional café made for a portfolio demo. Contact details are placeholders.",

@@ -20,7 +20,7 @@ export function Footer() {
               ))}
               <li>
                 <a href={cafe.contact.instagram} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
-                  {cafe.footer.instagramLabel}<span className="sr-only"> (opens in a new tab)</span>
+                  {cafe.footer.instagramLabel}<span className="sr-only"> {cafe.newTab}</span>
                 </a>
               </li>
             </ul>
@@ -30,7 +30,18 @@ export function Footer() {
           <p>
             <strong className="font-semibold text-haldi">{cafe.footer.demoLabel}</strong> {cafe.demoNotice}
           </p>
-          <p>{cafe.footer.credits}</p>
+          <p>
+            {cafe.footer.creditsIntro}{" "}
+            {cafe.photoCredits.map((c, i) => (
+              <span key={c.url}>
+                <a href={c.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">
+                  {c.photographer}
+                  <span className="sr-only"> {cafe.newTab}</span>
+                </a>
+                {i < cafe.photoCredits.length - 1 ? ", " : "."}
+              </span>
+            ))}
+          </p>
         </div>
       </div>
     </footer>

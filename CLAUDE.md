@@ -28,15 +28,18 @@ Pune's old Irani cafés (cutting chai, bun maska, bentwood chairs, checkered til
 
 - **Type:** Young Serif (`font-display`, headings only, weight 400) + Figtree (`font-sans`, body/UI, 400/600, `tabular-nums` for prices). Body 17px / 1.6, lines no wider than about 65 characters.
 - **Signature:** the menu is an Irani-café price board: an Enamel panel with serif item names, dotted leaders, Haldi ₹ prices and a Gulab checkered-tile border. Spend the boldness there; keep everything else quiet.
-- Left-aligned layouts. Sentence-case headings. No all-caps eyebrow labels, no identical card grids, no purple gradients, no fade-in on every section.
-- Motion: one steam-curl animation in the hero only, turned off for `prefers-reduced-motion`.
+- Left-aligned layouts. Sentence-case headings. No all-caps eyebrow labels, no identical card grids, no purple gradients, no fade-in on every section, no big-number stat blocks.
+- **Hero:** photo in an arched frame (after Irani-café arched windows) with the illustrated chai glass overlapping its corner.
+- **Menu on mobile:** tabs per category below 1024px; all three columns side by side from 1024px.
+- Motion (decided 2026-12-07): ambient motion is only the hero steam curls. Allowed beyond that: one CSS scroll-driven entrance on the menu board (`board-rise`, transform only, never hides content), the floating order button sliding in once the hero's WhatsApp button scrolls away, and press feedback (`active:scale-[0.97]`). All transitions use `ease-snappy`, stay under 300ms, and switch off for `prefers-reduced-motion`. No animation libraries.
 
 ## Rules
 - **All editable content lives in `src/data/cafe.ts`** (name, tagline, copy, menu, ₹ prices, hours, address, phone, WhatsApp, gallery alt text). Components never hard-code copy. Format prices with `formatINR()` from `src/lib/format.ts`.
 - Mobile-first. Lighthouse 90+ on mobile (performance, accessibility, best practices, SEO).
 - Accessibility: WCAG AA contrast, visible focus states, meaningful alt text, full keyboard navigation, correct heading order (one h1).
 - After every UI change: Playwright screenshots at 375, 768 and 1440 px, reviewed and fixed before calling a step done.
-- Photos: free-licence (Unsplash), resized, stored in `public/images/`, credited in the README.
+- Photos: free-licence (Pexels or Unsplash), never of real named cafés, never with watermarks cropped out. Resized with sharp, stored in `public/images/`, statically imported in `cafe.ts`, credited in `cafe.ts` (`photoCredits`, shown in the footer) and in the README.
+- The above-the-fold hero photo uses `loading="eager"` + `fetchPriority="high"` (`priority` is deprecated in Next 16).
 - Contact details are placeholders, and the site states it's a demo (footer notice).
 - Git: after each step's commit, push to GitHub (`git push`; origin is https://github.com/priyanshusingh77124-creator/kettle-and-crumb, branch `main`). Never commit `.env*` files or secrets.
 - Finish with `README.md` and `CASE_STUDY.md`. The case study is for non-technical clients and says clearly that this is a demo.

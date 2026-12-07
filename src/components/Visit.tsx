@@ -1,4 +1,5 @@
 import { cafe } from "@/data/cafe";
+import { formatTime } from "@/lib/hours";
 
 export function Visit() {
   const { location, contact, visit } = cafe;
@@ -15,12 +16,12 @@ export function Visit() {
             <dl className="mt-4 max-w-md">
               {cafe.hours.map((h) => (
                 <div
-                  key={h.days}
+                  key={h.label}
                   className="flex flex-col gap-1 border-b border-chai/20 py-3 sm:flex-row sm:justify-between sm:gap-6 md:flex-col md:gap-1 lg:flex-row lg:gap-6"
                 >
-                  <dt>{h.days}</dt>
+                  <dt>{h.label}</dt>
                   <dd className="font-semibold whitespace-nowrap tabular-nums">
-                    {h.open} – {h.close}
+                    {formatTime(h.open)} – {formatTime(h.close)}
                   </dd>
                 </div>
               ))}
@@ -52,10 +53,10 @@ export function Visit() {
               href={location.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-block rounded-full bg-enamel px-6 py-3 font-semibold text-white transition-colors hover:bg-chai"
+              className="mt-6 inline-block rounded-full bg-enamel px-6 py-3 font-semibold text-white transition-[background-color,transform] duration-150 ease-snappy hover:bg-chai active:scale-[0.97]"
             >
               {visit.directionsLabel}
-              <span className="sr-only"> (opens Google Maps in a new tab)</span>
+              <span className="sr-only"> {cafe.newTab}</span>
             </a>
           </div>
         </div>

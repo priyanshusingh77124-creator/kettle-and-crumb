@@ -35,14 +35,14 @@ export function Navbar() {
         className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8"
       >
         <a
-          href="#top"
+          href="#hero"
           className="font-display text-xl"
           onClick={() => setOpen(false)}
         >
           {cafe.name}
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-8 lg:flex">
           {cafe.nav.map((link) => (
             <li key={link.href}>
               <a
@@ -58,21 +58,21 @@ export function Navbar() {
               href={whatsappLink(cafe.contact.whatsapp, cafe.contact.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className={`rounded-full px-5 py-2.5 font-semibold transition-colors ${
+              className={`rounded-full px-5 py-2.5 font-semibold transition-[background-color,color,transform] duration-150 ease-snappy active:scale-[0.97] ${
                 solid
                   ? "bg-haldi text-chai hover:bg-white"
                   : "bg-enamel text-white hover:bg-chai"
               }`}
             >
               {cafe.hero.orderCta}
-              <span className="sr-only"> (opens in a new tab)</span>
+              <span className="sr-only"> {cafe.newTab}</span>
             </a>
           </li>
         </ul>
 
         <button
           type="button"
-          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md md:hidden"
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -89,7 +89,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-white/20 md:hidden">
+        <div id="mobile-menu" className="border-t border-white/20 lg:hidden">
           <ul className="mx-auto max-w-6xl px-5 py-3 sm:px-8">
             {cafe.nav.map((link) => (
               <li key={link.href}>
