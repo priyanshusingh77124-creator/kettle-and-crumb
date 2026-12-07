@@ -40,6 +40,6 @@ Pune's old Irani cafés (cutting chai, bun maska, bentwood chairs, checkered til
 - After every UI change: Playwright screenshots at 375, 768 and 1440 px, reviewed and fixed before calling a step done.
 - Photos: free-licence (Pexels or Unsplash), never of real named cafés, never with watermarks cropped out. Resized with sharp, stored in `public/images/`, statically imported in `cafe.ts`, credited in `cafe.ts` (`photoCredits`, shown in the footer) and in the README.
 - The above-the-fold hero photo uses `loading="eager"` + `fetchPriority="high"` (`priority` is deprecated in Next 16).
-- Contact details are placeholders, and the site states it's a demo (footer notice).
+- Contact details are placeholders, and the site states it's a demo (footer notice). The `HireStrip` above the navbar links to the designer's portfolio; it renders only when `hireStrip.href` is set (empty until the portfolio page is live).
 - Git: after each step's commit, push to GitHub (`git push`; origin is https://github.com/priyanshusingh77124-creator/kettle-and-crumb, branch `main`). Never commit `.env*` files or secrets.
 - Finish with `README.md` and `CASE_STUDY.md`. The case study is for non-technical clients and says clearly that this is a demo.

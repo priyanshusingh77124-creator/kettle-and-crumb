@@ -88,6 +88,8 @@ export type Cafe = {
   photoCredits: PhotoCredit[];
   newTab: string;
   demoNotice: string;
+  /** "Want a site like this?" strip. Stays hidden until `href` is set. */
+  hireStrip: { message: string; linkLabel: string; href: string; dismissLabel: string };
 };
 
 export const cafe: Cafe = {
@@ -256,4 +258,12 @@ export const cafe: Cafe = {
 
   demoNotice:
     "Kettle & Crumb is a fictional café made for a portfolio demo. Contact details are placeholders.",
+
+  hireStrip: {
+    message: "This is a demo site by Priyanshu. Want one for your café or shop?",
+    linkLabel: "Get in touch",
+    // Set to the portfolio page URL once it's live; the strip shows only when this is filled in.
+    href: "",
+    dismissLabel: "Hide this message",
+  },
 };

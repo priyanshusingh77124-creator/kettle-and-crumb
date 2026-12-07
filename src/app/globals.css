@@ -87,7 +87,8 @@ section[id] {
 }
 
 /* Enamel focus ring would vanish on Enamel surfaces: use Haldi there */
-.bg-enamel :focus-visible {
+.bg-enamel :focus-visible,
+.bg-chai :focus-visible {
   outline-color: var(--color-haldi);
 }
 

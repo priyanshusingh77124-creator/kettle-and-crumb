@@ -16,6 +16,10 @@ npm install
 npm run dev
 ```
 
+## "Want a site like this?" strip
+
+A thin bar above the navbar points visitors to the designer's portfolio. It stays hidden until `hireStrip.href` in `src/data/cafe.ts` is set to the portfolio URL.
+
 ## Lighthouse (production build, 2026-12-07)
 
 | | Performance | Accessibility | Best practices | SEO |
