@@ -28,7 +28,7 @@ npm run dev
 
 ## "Want a site like this?" strip
 
-A thin bar above the navbar points visitors to the designer's portfolio. It stays hidden until `hireStrip.href` in `src/data/cafe.ts` is set to the portfolio URL.
+A thin bar above the navbar points visitors to the designer's portfolio. It links to https://headscratch.vercel.app. Empty `hireStrip.href` in `src/data/cafe.ts` to hide it.
 
 ## Lighthouse (2026-12-07)
 
