@@ -1,17 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { cafe } from "@/data/cafe";
+
+const never = () => () => {};
+const openedPlain = () => new URLSearchParams(window.location.search).has("plain");
 
 /**
  * Thin "want a site like this?" strip above the navbar, pointing to the
  * designer's portfolio. Renders nothing until `cafe.hireStrip.href` is set.
  * Dismissal lasts for the current visit only, so there's no layout shift on load.
+ * Opening the site with ?plain hides it, for freelance sites that don't allow contact links.
  */
 export function HireStrip() {
   const [hidden, setHidden] = useState(false);
+  const plain = useSyncExternalStore(never, openedPlain, () => false);
   const { message, linkLabel, href, dismissLabel } = cafe.hireStrip;
-  if (!href || hidden) return null;
+  if (!href || hidden || plain) return null;
 
   return (
     <aside aria-label={linkLabel} className="bg-chai text-white">

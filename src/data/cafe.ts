@@ -223,8 +223,9 @@ export const cafe: Cafe = {
   },
 
   contact: {
-    phone: "+91 98765 43210",
-    whatsapp: "+91 98765 43210",
+    phone: "+91 12345 67890",
+    // Empty in this demo, so nobody real gets messaged: WhatsApp asks who to send it to
+    whatsapp: "",
     whatsappMessage: "Hi Kettle & Crumb! I’d like to place an order:",
     email: "hello@kettleandcrumb.example",
     instagram: "https://instagram.com/",
