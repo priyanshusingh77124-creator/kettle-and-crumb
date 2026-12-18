@@ -264,7 +264,7 @@ export const cafe: Cafe = {
     message: "This is a demo site by HeadScratch. Want one for your café or shop?",
     linkLabel: "Get in touch",
     // Portfolio URL. Leave empty to hide the strip.
-    href: "https://headscratch.vercel.app/#contact",
+    href: "https://headscratch.in/#contact",
     dismissLabel: "Hide this message",
   },
 };

@@ -28,7 +28,7 @@ npm run dev
 
 ## "Want a site like this?" strip
 
-A thin bar above the navbar points visitors to the designer's portfolio. It links to https://headscratch.vercel.app. Empty `hireStrip.href` in `src/data/cafe.ts` to hide it. Opening the site with `?plain` also hides it, for freelance sites that don't allow contact links.
+A thin bar above the navbar points visitors to the designer's portfolio. It links to https://headscratch.in. Empty `hireStrip.href` in `src/data/cafe.ts` to hide it. Opening the site with `?plain` also hides it, for freelance sites that don't allow contact links.
 
 ## Lighthouse (2026-12-07)
 
