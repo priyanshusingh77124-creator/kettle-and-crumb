@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
 import { Hero } from "@/components/Hero";
 import { HireStrip } from "@/components/HireStrip";
+import { PreviewFor } from "@/components/PreviewFor";
 import { MenuBoard } from "@/components/MenuBoard";
 import { Navbar } from "@/components/Navbar";
 import { OrderButton } from "@/components/OrderButton";
@@ -50,6 +51,7 @@ export default function Home() {
       >
         {cafe.skipLink}
       </a>
+      <PreviewFor copy={cafe.preview} />
       <HireStrip />
       <Navbar />
       <main id="main" className="flex-1">

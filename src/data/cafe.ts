@@ -5,6 +5,7 @@
  * Phone and WhatsApp numbers are placeholders.
  */
 import type { StaticImageData } from "next/image";
+import type { PreviewCopy } from "@/components/PreviewFor";
 import buns from "../../public/images/buns.jpg";
 import cafeInterior from "../../public/images/cafe-interior.jpg";
 import chaiMarble from "../../public/images/chai-marble.jpg";
@@ -87,6 +88,7 @@ export type Cafe = {
   footer: { note: string; creditsIntro: string; instagramLabel: string; demoLabel: string };
   photoCredits: PhotoCredit[];
   newTab: string;
+  preview: PreviewCopy;
   demoNotice: string;
   /** "Want a site like this?" strip. Stays hidden until `href` is set. */
   hireStrip: { message: string; linkLabel: string; href: string; dismissLabel: string };
@@ -256,6 +258,17 @@ export const cafe: Cafe = {
   ],
 
   newTab: "(opens in a new tab)",
+  /** Personal previews for cold messages: ?for=Business+Name&city=City. See PreviewFor. */
+  preview: {
+    names: ["Kettle & Crumb"],
+    madeFor: "Preview made for {name}.",
+    note: "The menu, prices and photos here are made up. Yours would show your own, with ordering on WhatsApp.",
+    cta: "Make it mine",
+    dismiss: "Close the preview bar",
+    whatsapp: "919555895510",
+    message: "Hi Priyanshu! I saw the café website preview you made for {name}. I’d like to talk about one like it.",
+    newTab: "(opens in a new tab)",
+  },
 
   demoNotice:
     "Kettle & Crumb is a fictional café made for a portfolio demo. Contact details are placeholders.",

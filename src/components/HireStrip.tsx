@@ -4,7 +4,17 @@ import { useState, useSyncExternalStore } from "react";
 import { cafe } from "@/data/cafe";
 
 const never = () => () => {};
-const openedPlain = () => new URLSearchParams(window.location.search).has("plain");
+/** Hidden on ?plain, and during a personal preview, which has its own bar */
+const openedPlain = () => {
+  const params = new URLSearchParams(window.location.search);
+  let preview = params.has("for");
+  try {
+    preview ||= sessionStorage.getItem("headscratch-preview") !== null;
+  } catch {
+    // Storage can be blocked
+  }
+  return params.has("plain") || preview;
+};
 
 /**
  * Thin "want a site like this?" strip above the navbar, pointing to the
